@@ -1,11 +1,37 @@
 "use server";
 
+import { Resend } from "resend";
 import {
   contactSchema,
   type ContactErrorCode,
   type ContactField,
+  type ContactInput,
   type ContactState,
 } from "@/lib/validation/contact";
+
+const PROJECT_LABELS: Record<ContactInput["projectType"], string> = {
+  photography: "Fotografía",
+  cinematography: "Cinematografía",
+  editing: "Edición",
+  other: "Otro",
+};
+
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function buildEmail({ name, email, projectType, message }: ContactInput) {
+  const type = PROJECT_LABELS[projectType];
+  const text = `Nuevo mensaje desde el portafolio\n\nNombre: ${name}\nCorreo: ${email}\nTipo de proyecto: ${type}\n\n${message}`;
+  const html = `
+    <div style="font-family:Arial,sans-serif;color:#111;max-width:560px">
+      <h2 style="margin:0 0 16px">Nuevo mensaje desde el portafolio</h2>
+      <p style="margin:0 0 4px"><strong>Nombre:</strong> ${escapeHtml(name)}</p>
+      <p style="margin:0 0 4px"><strong>Correo:</strong> ${escapeHtml(email)}</p>
+      <p style="margin:0 0 16px"><strong>Tipo de proyecto:</strong> ${type}</p>
+      <p style="margin:0;white-space:pre-wrap;line-height:1.5">${escapeHtml(message)}</p>
+    </div>`;
+  return { subject: `Nuevo proyecto (${type}) — ${name}`, text, html };
+}
 
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const fields = {
@@ -26,20 +52,30 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     return { status: "error", errors, fields };
   }
 
+  const { RESEND_API_KEY, CONTACT_TO_EMAIL, RESEND_FROM } = process.env;
+  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !RESEND_FROM) {
+    console.error("[contacto] Faltan RESEND_API_KEY, CONTACT_TO_EMAIL o RESEND_FROM en .env");
+    return { status: "error", fields, formError: "generic" };
+  }
+
   try {
-    // TODO(Resend): conectar el envío real del correo.
-    // import { Resend } from "resend";
-    // const resend = new Resend(process.env.RESEND_API_KEY);
-    // await resend.emails.send({
-    //   from: "Portafolio <web@adrianachong.com>",
-    //   to: process.env.CONTACT_TO_EMAIL!,
-    //   replyTo: parsed.data.email,
-    //   subject: `Nuevo proyecto (${parsed.data.projectType}) — ${parsed.data.name}`,
-    //   text: parsed.data.message,
-    // });
-    await new Promise((resolve) => setTimeout(resolve, 900)); // simulación de latencia
+    const resend = new Resend(RESEND_API_KEY);
+    const { error } = await resend.emails.send({
+      from: RESEND_FROM,
+      to: CONTACT_TO_EMAIL,
+      replyTo: parsed.data.email,
+      ...buildEmail(parsed.data),
+    });
+
+    if (error) {
+      console.error("[contacto] Resend rechazó el envío:", error.name, error.message);
+      return { status: "error", fields, formError: "generic" };
+    }
+
     return { status: "success" };
-  } catch {
+  } catch (err) {
+    // Sólo fallos de red: el SDK devuelve { error } en lugar de lanzar.
+    console.error("[contacto] Error de red al enviar:", err);
     return { status: "error", fields, formError: "generic" };
   }
 }
