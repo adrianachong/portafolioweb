@@ -54,7 +54,7 @@ const CARDS: Array<{
     size: "small",
     ratio: "16:9",
     media: "photo",
-    layout: { position: { right: "2.5%", top: "47%" }, width: "min(12vw, 190px)", rotate: -4, depth: 0.55, float: { duration: 9, delay: 0.9 } },
+    layout: { position: { left: "38%", bottom: "3%" }, width: "min(12vw, 190px)", rotate: 4, depth: 0.55, float: { duration: 9, delay: 0.9 } },
   },
 ];
 
@@ -111,7 +111,7 @@ export function HeroHome() {
 
       <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-5 pb-16 pt-32 sm:px-8 lg:block lg:min-h-[max(100vh,780px)] lg:p-0">
         {/* Título central */}
-        <div className="pointer-events-none relative z-20 flex flex-col items-center justify-center text-center lg:absolute lg:inset-0">
+        <div className="pointer-events-none relative z-20 flex flex-col items-center justify-center text-center lg:absolute lg:inset-0 lg:pb-28">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -123,7 +123,9 @@ export function HeroHome() {
 
           <h1 className="font-display text-[clamp(4rem,10vw,9.5rem)] font-medium leading-[0.82] tracking-[-0.03em]">
             {["Adriana", "Chong"].map((word, i) => (
-              <span key={word} className="block overflow-hidden pb-[0.06em]">
+              // Máscara de la animación: el padding deja ver descendentes (la "g") e inclinación de la cursiva;
+              // los márgenes negativos lo compensan para no alterar el espaciado.
+              <span key={word} className="-mx-[0.1em] -mb-[0.22em] block overflow-hidden px-[0.1em] pb-[0.22em]">
                 <motion.span
                   className="block"
                   initial={{ y: "105%" }}
