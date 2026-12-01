@@ -8,5 +8,6 @@ export const NAV_ITEMS = [
   { href: "/fotografia", key: "photography" },
   { href: "/cinematografia", key: "cinematography" },
   { href: "/edicion", key: "editing" },
+  { href: "/productos", key: "products" },
   { href: "/sobre-mi", key: "about" },
 ] as const;

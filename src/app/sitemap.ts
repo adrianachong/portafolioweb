@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-const routes = ["", "/cinematografia", "/fotografia", "/edicion", "/sobre-mi", "/contacto"];
+const routes = ["", "/cinematografia", "/fotografia", "/edicion", "/productos", "/sobre-mi", "/contacto"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({

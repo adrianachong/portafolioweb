@@ -1,83 +1,128 @@
-import type { EditProject } from "./types";
+import type { EditProject, Localized } from "./types";
+import { youtubeCover, youtubeUrl } from "./youtube";
 
+const yt = (id: string, title: string): Pick<EditProject, "media" | "videoUrl"> => ({
+  media: youtubeCover(id, { es: `${title} — portada`, en: `${title} — cover` }),
+  videoUrl: youtubeUrl(id),
+});
+
+const MOTION: Localized = { es: "Motion graphics", en: "Motion graphics" };
+const SELF = "Adriana Chong";
+
+// Textos basados en las descripciones de YouTube de Adriana. Año = fecha de publicación,
+// salvo Super Barbie (2023, el estreno de Barbie que anuncia).
 export const editProjects: EditProject[] = [
   {
-    id: "edit-01",
-    title: "Reel 2025",
-    client: "Adriana Chong",
+    id: "edit-chocolate-flat-lay",
+    title: "The Making Of: Chocolate Flat-Lay",
+    client: "Digital Communications",
+    year: 2022,
+    duration: 205,
+    category: { es: "Motion graphics · Universidad", en: "Motion graphics · College" },
+    description: {
+      es: "El proceso detrás de mi proyecto de teoría del color sobre variedad y unidad. Fue la primera vez que los motion graphics fueron una parte central de un video.",
+      en: "The process behind my color theory project on variety and unity. It was the first time motion graphics were a central part of one of my videos.",
+    },
+    ...yt("PnmDEXgBABU", "The Making Of: Chocolate Flat-Lay"),
+  },
+  {
+    id: "edit-chroma-bic",
+    title: "Chroma BIC",
+    client: "BIC",
     year: 2025,
-    duration: 94,
-    category: { es: "Reel personal", en: "Showreel" },
+    duration: 41,
+    category: { es: "Composición · Chroma key", en: "Compositing · Chroma key" },
     description: {
-      es: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Selección de los mejores planos del año.",
-      en: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A selection of the year's best shots.",
+      es: "Las pantallas detrás de los útiles escolares eran pantallas verdes, reemplazadas con material de archivo de ambientes escolares.",
+      en: "The TVs behind the school supplies were green screens, replaced with stock footage of school environments.",
     },
-    media: { alt: { es: "Reel 2025", en: "Reel 2025" }, ratio: "16:9", kind: "video" },
+    ...yt("D8ZJMC2a9C4", "Chroma BIC"),
   },
   {
-    id: "edit-02",
-    title: "Ecos",
-    client: "Lorem Records",
-    year: 2025,
-    duration: 214,
-    category: { es: "Videoclip", en: "Music video" },
-    description: {
-      es: "Sed do eiusmod tempor incididunt ut labore. Montaje rítmico y corrección de color.",
-      en: "Sed do eiusmod tempor incididunt ut labore. Rhythmic cut and color grading.",
-    },
-    media: { alt: { es: "Ecos", en: "Ecos" }, ratio: "16:9", kind: "video" },
-  },
-  {
-    id: "edit-03",
-    title: "Hecho a mano",
-    client: "Ipsum Studio",
-    year: 2024,
-    duration: 62,
-    category: { es: "Comercial", en: "Commercial" },
-    description: {
-      es: "Ut enim ad minim veniam, quis nostrud. Spot de marca con enfoque artesanal.",
-      en: "Ut enim ad minim veniam, quis nostrud. Brand spot with a handcrafted approach.",
-    },
-    media: { alt: { es: "Hecho a mano", en: "Hecho a mano" }, ratio: "16:9", kind: "video" },
-  },
-  {
-    id: "edit-04",
-    title: "La espera",
-    client: "Dolor Films",
-    year: 2024,
-    duration: 742,
-    category: { es: "Cortometraje", en: "Short film" },
-    description: {
-      es: "Duis aute irure dolor in reprehenderit. Edición narrativa y diseño sonoro.",
-      en: "Duis aute irure dolor in reprehenderit. Narrative editing and sound design.",
-    },
-    media: { alt: { es: "La espera", en: "La espera" }, ratio: "16:9", kind: "video" },
-  },
-  {
-    id: "edit-05",
-    title: "Backstage FW24",
-    client: "Amet Magazine",
-    year: 2024,
-    duration: 48,
-    category: { es: "Moda", en: "Fashion" },
-    description: {
-      es: "Excepteur sint occaecat cupidatat. Pieza vertical para redes sociales.",
-      en: "Excepteur sint occaecat cupidatat. Vertical piece for social media.",
-    },
-    media: { alt: { es: "Backstage FW24", en: "Backstage FW24" }, ratio: "16:9", kind: "video" },
-  },
-  {
-    id: "edit-06",
-    title: "Territorio",
-    client: "Consectetur ONG",
+    id: "edit-tv-azteca-andrea",
+    title: "Spot Andrea",
+    client: "TV Azteca Guadalajara",
     year: 2023,
-    duration: 386,
-    category: { es: "Documental", en: "Documentary" },
+    duration: 10,
+    category: { es: "Spot de TV · Supers", en: "TV spot · Supers" },
     description: {
-      es: "Sunt in culpa qui officia. Mini documental sobre comunidades costeras.",
-      en: "Sunt in culpa qui officia. Short documentary about coastal communities.",
+      es: "Realizado durante mis prácticas en TV Azteca Guadalajara, donde aprendí After Effects a fondo y a producir spots y supers para televisión.",
+      en: "Made during my internship at TV Azteca Guadalajara, where I learned After Effects in depth and how to produce TV spots and supers.",
     },
-    media: { alt: { es: "Territorio", en: "Territorio" }, ratio: "16:9", kind: "video" },
+    ...yt("PrxU1Vt9FXw", "Spot Andrea"),
+  },
+  {
+    id: "edit-super-barbie",
+    title: "Super Barbie",
+    client: SELF,
+    year: 2023,
+    duration: 10,
+    category: { es: "Super para TV", en: "TV overlay" },
+    description: {
+      es: "Super de prueba para televisión con el estreno de Barbie. Los destellos se hicieron con un plugin generador de partículas.",
+      en: "Mock TV overlay for the Barbie release. The sparkles were made with a particle generator plugin.",
+    },
+    ...yt("ktcwgLsnYmI", "Super Barbie"),
+  },
+  {
+    id: "edit-spot-bic",
+    title: "Spot de práctica BIC",
+    client: "BIC",
+    year: 2023,
+    duration: 12,
+    category: MOTION,
+    description: {
+      es: "Práctica de la función de cámaras en After Effects. Los recursos vienen del sitio de BIC o los creé yo.",
+      en: "Practice with the camera function in After Effects. Assets come from the BIC website or were made by me.",
+    },
+    ...yt("7uUYWFp39Vc", "Spot de práctica BIC"),
+  },
+  {
+    id: "edit-log-vs-raw",
+    title: "LOG vs RAW",
+    client: SELF,
+    year: 2025,
+    duration: 74,
+    category: { es: "YouTube · Educativo", en: "YouTube · Educational" },
+    description: {
+      es: "Explico las diferencias entre grabar en LOG y en RAW.",
+      en: "I explain the differences between shooting LOG and RAW.",
+    },
+    ...yt("pT8c9ngH-AA", "LOG vs RAW"),
+  },
+  {
+    id: "edit-modos-de-enfoque",
+    title: "Modos de enfoque en cámaras Canon",
+    client: SELF,
+    year: 2025,
+    duration: 131,
+    category: { es: "YouTube · Educativo", en: "YouTube · Educational" },
+    description: {
+      es: "Guía de los modos de enfoque automático de Canon (One Shot, AI Focus, AI Servo) y cuándo usar cada uno.",
+      en: "A guide to Canon's autofocus modes (One Shot, AI Focus, AI Servo) and when to use each one.",
+    },
+    ...yt("G427izGRcA8", "Modos de enfoque en cámaras Canon"),
+  },
+  {
+    id: "edit-zine-savannah",
+    title: "Ghosts of Savannah",
+    client: "Adriana Chong",
+    year: 2025, // TODO(Adriana): confirmar año y duración del video del zine.
+    duration: 0, // 0 = sin dato, no se muestra
+    category: { es: "Zine", en: "Zine" },
+    description: {
+      es: "Video del zine fotográfico Ghosts of Savannah: larga exposición y figuras en movimiento por las calles de Savannah.",
+      en: "Video for the Ghosts of Savannah photo zine: long exposures and moving figures on the streets of Savannah.",
+    },
+    media: {
+      src: "/media/photo/ghosts-of-savannah/02.jpg",
+      width: 2048,
+      height: 1538,
+      alt: { es: "Ghosts of Savannah — portada", en: "Ghosts of Savannah — cover" },
+      ratio: "16:9",
+      kind: "video",
+    },
+    // TODO(Adriana): subir Zine-AdrianaChongGarcia.mp4 a YouTube/Vimeo y añadir `videoUrl`.
   },
 ];
 

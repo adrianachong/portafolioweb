@@ -8,6 +8,7 @@ export const es = {
     cinematography: "Cinematografía",
     editing: "Edición",
     about: "Sobre mí",
+    products: "Productos",
     contact: "Contacto",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
@@ -31,20 +32,24 @@ export const es = {
     cards: {
       photography: {
         title: "Fotografía",
-        caption: "Retrato, editorial y documental",
+        caption: "Calle, viaje y analógico",
       },
       cinematography: {
         title: "Cinematografía",
-        caption: "Dirección de fotografía digital y analógica",
+        caption: "Cine digital y analógico",
       },
       editing: {
         title: "Edición",
-        caption: "Reels, videoclips y cortometrajes",
+        caption: "Motion graphics y composición",
       },
       biography: { title: "Biografía", caption: "Sobre mí" },
+      products: {
+        title: "Productos Digitales",
+        caption: "Plantillas para editores",
+      },
       recognitions: {
         title: "Menciones y Reconocimientos",
-        caption: "Festivales y premios",
+        caption: "Certificaciones y talleres",
       },
     },
   },
@@ -54,6 +59,7 @@ export const es = {
     creditLeft: { role: "Dirección de fotografía", name: "Adriana Chong" },
     creditRight: { role: "Cámara & Edición", name: "Adriana Chong" },
     tagline: "Selección de trabajos",
+    reel: "Reel",
     digital: "Cámaras Digitales",
     analog: "Analógica",
     sections: {
@@ -61,13 +67,13 @@ export const es = {
         eyebrow: "01 — Digital",
         title: "Cámaras Digitales",
         intro:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proyectos rodados en cine digital, del comercial al cortometraje.",
+          "Cortometrajes de ficción y piezas comerciales rodadas en cine digital.",
       },
       analog: {
         eyebrow: "02 — Analógica",
         title: "Analógica",
         intro:
-          "Sed do eiusmod tempor incididunt ut labore. Película de 16 mm, 35 mm y Super 8: textura, grano y tiempo.",
+          "Película de 16 mm con Arriflex 16 SR, Arriflex 16 SRII y ARRI 416: textura, grano y tiempo.",
       },
     },
     sheet: {
@@ -82,8 +88,24 @@ export const es = {
     eyebrow: "Serie fotográfica",
     title: "Fotografía",
     intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Retrato, moda, editorial y documental en distintos formatos.",
+      "Series de calle, viaje, producto y experimentación analógica: de Savannah a México, en digital, 35 mm y Holga.",
     open: "Ver imagen",
+    filterLabel: "Filtrar por serie",
+    all: "Todas",
+    groups: {
+      savannah: "Savannah",
+      mexico: "México",
+      "road-trip": "Road Trip",
+      analog: "Analógico",
+      "long-exposure": "Larga exposición",
+      macro: "Macro",
+      street: "Calle",
+      product: "Producto",
+    },
+    zine: {
+      eyebrow: "Zine",
+      pdf: "Ver zine (PDF)",
+    },
     lightbox: {
       close: "Cerrar",
       prev: "Anterior",
@@ -95,10 +117,19 @@ export const es = {
     eyebrow: "Montaje y postproducción",
     title: "Edición",
     intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ritmo, color y narrativa para reels, videoclips y cortometrajes.",
+      "Montaje, motion graphics y composición: spots y supers para televisión, piezas de After Effects y contenido para YouTube.",
     client: "Cliente",
     duration: "Duración",
     play: "Reproducir",
+  },
+  products: {
+    eyebrow: "Tienda",
+    title: "Productos Digitales",
+    intro:
+      "Plantillas y recursos que uso en mis propios proyectos, listos para que los uses en los tuyos.",
+    includes: "Incluye",
+    buy: "Comprar en Kit",
+    checkout: "El pago y la descarga se hacen de forma segura en Kit.",
   },
   about: {
     eyebrow: "Sobre mí",
@@ -112,7 +143,7 @@ export const es = {
     recognitions: {
       eyebrow: "02 — Trayectoria",
       title: "Menciones y Reconocimientos",
-      intro: "Festivales, premios y selecciones oficiales.",
+      intro: "Certificaciones, talleres y reconocimientos.",
     },
   },
   contact: {

@@ -4,8 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import type { AspectRatio } from "@/data/types";
-import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import type { AspectRatio, Media } from "@/data/types";
+import { MediaFrame } from "@/components/ui/MediaFrame";
 import { cn } from "@/lib/utils";
 
 export type CardSize = "main" | "small";
@@ -15,6 +15,8 @@ export type FloatingCardProps = {
   title: string;
   caption: string;
   mediaLabel: string;
+  /** Imagen de la tarjeta; se recorta al `ratio` de la tarjeta. */
+  media: Media;
   ratio: AspectRatio;
   size: CardSize;
   index: number;
@@ -68,7 +70,7 @@ export function FloatingCard({
 }
 
 /** Contenido visual compartido entre desktop (flotante) y móvil (grid). */
-export function CardBody({ href, title, caption, mediaLabel, ratio, size, className }: FloatingCardProps & { className?: string }) {
+export function CardBody({ href, title, caption, mediaLabel, media, ratio, size, index, className }: FloatingCardProps & { className?: string }) {
   const main = size === "main";
 
   return (
@@ -85,7 +87,13 @@ export function CardBody({ href, title, caption, mediaLabel, ratio, size, classN
       >
         <div className="overflow-hidden rounded-[14px]">
           <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
-            <MediaPlaceholder label={mediaLabel} ratio={ratio} showRatio={main} />
+            <MediaFrame
+              media={{ ...media, ratio }}
+              label={mediaLabel}
+              showRatio={main}
+              eager={index < 2}
+              sizes={main ? "(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 190px, 50vw"}
+            />
           </div>
         </div>
         <div className={cn("flex items-end justify-between gap-3", main ? "px-2 pb-1.5 pt-3.5" : "px-1.5 pb-1 pt-2.5")}>
@@ -93,7 +101,7 @@ export function CardBody({ href, title, caption, mediaLabel, ratio, size, classN
             <h2
               className={cn(
                 "font-display leading-tight tracking-tight text-fg transition-colors duration-300 group-hover:text-gold",
-                main ? "text-2xl" : "text-base",
+                main ? "text-2xl" : "text-sm xl:text-base",
               )}
             >
               {title}

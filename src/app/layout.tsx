@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} — Fotografía, Cinematografía y Edición`,
     description: SITE_DESCRIPTION,
-    // TODO: añadir `images` (1200×630) cuando exista la foto de portada real.
+    // La imagen la aporta src/app/opengraph-image.jpg (convención de Next).
   },
   twitter: {
     card: "summary_large_image",

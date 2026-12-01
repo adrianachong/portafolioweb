@@ -2,8 +2,9 @@ import { ImageIcon, Play } from "lucide-react";
 import type { AspectRatio } from "@/data/types";
 import { cn } from "@/lib/utils";
 
-const RATIOS: Record<AspectRatio, string> = {
+export const RATIOS: Record<AspectRatio, string> = {
   "16:9": "16 / 9",
+  "4:3": "4 / 3",
   "4:5": "4 / 5",
   "3:4": "3 / 4",
   "1:1": "1 / 1",

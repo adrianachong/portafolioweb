@@ -1,6 +1,7 @@
 "use client";
 
 import { recognitions } from "@/data/about";
+import { MediaFrame } from "@/components/ui/MediaFrame";
 import { SectionHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { useI18n } from "@/lib/i18n/I18nProvider";
@@ -39,9 +40,20 @@ export function RecognitionTimeline() {
                   {r.project && <> — <em className="text-fg/80">{r.project}</em></>}
                 </p>
               </div>
-              <span className="text-[11px] uppercase tracking-[0.3em] text-muted md:col-span-4 md:text-right">
-                {l(r.category)}
-              </span>
+              <div className="flex items-center gap-6 md:col-span-4 md:justify-end">
+                <span className="text-[11px] uppercase tracking-[0.3em] text-muted">{l(r.category)}</span>
+                {r.media?.src && (
+                  <a
+                    href={r.media.src}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={l(r.media.alt)}
+                    className="block w-24 shrink-0 overflow-hidden rounded-sm border border-white/10 opacity-70 transition-[opacity,border-color] duration-300 hover:border-gold hover:opacity-100 sm:w-28"
+                  >
+                    <MediaFrame media={{ ...r.media, ratio: "4:3" }} label="" sizes="112px" />
+                  </a>
+                )}
+              </div>
             </Reveal>
           ))}
         </ol>

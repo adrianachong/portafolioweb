@@ -4,7 +4,8 @@ import { useLenis } from "lenis/react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, type MouseEvent } from "react";
 import { SCROLL_OFFSET } from "@/components/providers/SmoothScroll";
-import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { MediaFrame } from "@/components/ui/MediaFrame";
+import { cinemaHeroBackground } from "@/data/cinematography";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -45,9 +46,18 @@ export function CinemaHero() {
         animate={{ opacity: 1 }}
         transition={{ duration: 1.6 }}
       >
-        <MediaPlaceholder fill label={t.media.background} ratio="2.39:1" labelPosition="corner" className="border-0" />
+        <MediaFrame
+          media={cinemaHeroBackground}
+          fit="fill"
+          eager
+          sizes="100vw"
+          label={t.media.background}
+          labelPosition="corner"
+          className="border-0"
+        />
       </motion.div>
-      {/* Viñeta tipo lente + grano + degradado inferior */}
+      {/* Oscurecido (contraste del texto dorado) + viñeta tipo lente + grano + degradado inferior */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-ink/55" />
       <div aria-hidden className="vignette absolute inset-0 -z-10" />
       <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-ink to-transparent" />

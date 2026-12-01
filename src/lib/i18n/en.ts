@@ -10,6 +10,7 @@ export const en = {
     cinematography: "Cinematography",
     editing: "Editing",
     about: "About",
+    products: "Products",
     contact: "Contact",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -33,20 +34,24 @@ export const en = {
     cards: {
       photography: {
         title: "Photography",
-        caption: "Portrait, editorial and documentary",
+        caption: "Street, travel and analog",
       },
       cinematography: {
         title: "Cinematography",
-        caption: "Digital and analog cinematography",
+        caption: "Digital and analog film",
       },
       editing: {
         title: "Editing",
-        caption: "Reels, music videos and short films",
+        caption: "Motion graphics & compositing",
       },
       biography: { title: "Biography", caption: "About me" },
+      products: {
+        title: "Digital Products",
+        caption: "Templates for editors",
+      },
       recognitions: {
         title: "Awards & Recognitions",
-        caption: "Festivals and awards",
+        caption: "Certifications and workshops",
       },
     },
   },
@@ -56,6 +61,7 @@ export const en = {
     creditLeft: { role: "Director of Photography", name: "Adriana Chong" },
     creditRight: { role: "Camera & Editing", name: "Adriana Chong" },
     tagline: "Selected works",
+    reel: "Reel",
     digital: "Digital Cameras",
     analog: "Analog",
     sections: {
@@ -63,13 +69,13 @@ export const en = {
         eyebrow: "01 — Digital",
         title: "Digital Cameras",
         intro:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Projects shot on digital cinema, from commercials to short films.",
+          "Fiction shorts and commercial pieces shot on digital cinema cameras.",
       },
       analog: {
         eyebrow: "02 — Analog",
         title: "Analog",
         intro:
-          "Sed do eiusmod tempor incididunt ut labore. 16 mm, 35 mm and Super 8 film: texture, grain and time.",
+          "16mm film shot on Arriflex 16 SR, Arriflex 16 SRII and ARRI 416: texture, grain and time.",
       },
     },
     sheet: {
@@ -84,8 +90,24 @@ export const en = {
     eyebrow: "Photo series",
     title: "Photography",
     intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Portrait, fashion, editorial and documentary across formats.",
+      "Street, travel, product and analog experiments: from Savannah to Mexico, on digital, 35mm and Holga.",
     open: "View image",
+    filterLabel: "Filter by series",
+    all: "All",
+    groups: {
+      savannah: "Savannah",
+      mexico: "Mexico",
+      "road-trip": "Road Trip",
+      analog: "Analog",
+      "long-exposure": "Long Exposure",
+      macro: "Macro",
+      street: "Street",
+      product: "Product",
+    },
+    zine: {
+      eyebrow: "Zine",
+      pdf: "View zine (PDF)",
+    },
     lightbox: {
       close: "Close",
       prev: "Previous",
@@ -97,10 +119,18 @@ export const en = {
     eyebrow: "Editing & post-production",
     title: "Editing",
     intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Rhythm, color and narrative for reels, music videos and short films.",
+      "Editing, motion graphics and compositing: TV spots and supers, After Effects pieces and YouTube content.",
     client: "Client",
     duration: "Duration",
     play: "Play",
+  },
+  products: {
+    eyebrow: "Shop",
+    title: "Digital Products",
+    intro: "Templates and resources I use in my own projects, ready for you to use in yours.",
+    includes: "Includes",
+    buy: "Buy on Kit",
+    checkout: "Payment and download are handled securely on Kit.",
   },
   about: {
     eyebrow: "About",
@@ -114,7 +144,7 @@ export const en = {
     recognitions: {
       eyebrow: "02 — Track record",
       title: "Awards & Recognitions",
-      intro: "Festivals, awards and official selections.",
+      intro: "Certifications, workshops and recognitions.",
     },
   },
   contact: {

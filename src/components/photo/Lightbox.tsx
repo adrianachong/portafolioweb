@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import type { Photo } from "@/data/types";
-import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { MediaFrame } from "@/components/ui/MediaFrame";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 type Props = {
@@ -80,17 +80,15 @@ export function Lightbox({ photos, index, onClose, onNavigate }: Props) {
             <div
               className="w-full"
               style={{
-                maxWidth: `calc((100svh - 12rem) * ${ratioValue(photo.media.ratio)})`,
+                maxWidth: `calc((100svh - 12rem) * ${aspect(photo.media)})`,
               }}
             >
-              <MediaPlaceholder label={t.media.photo} ratio={photo.media.ratio} />
+              <MediaFrame media={photo.media} label={t.media.photo} fit="natural" sizes="(min-width: 1024px) 1024px, 100vw" />
             </div>
             <figcaption className="mt-5 flex w-full max-w-3xl items-baseline justify-between gap-4 text-sm">
               <span>
-                <span className="font-display text-xl text-fg">{l(photo.title)}</span>
-                <span className="ml-3 text-muted">
-                  {l(photo.series)} · {photo.year}
-                </span>
+                <span className="font-display text-xl text-fg">{l(photo.series)}</span>
+                {photo.year && <span className="ml-3 text-muted">{photo.year}</span>}
               </span>
               <span className="font-mono text-xs text-muted">
                 {String(index + 1).padStart(2, "0")} {t.photography.lightbox.of}{" "}
@@ -129,7 +127,9 @@ export function Lightbox({ photos, index, onClose, onNavigate }: Props) {
   );
 }
 
-function ratioValue(ratio: Photo["media"]["ratio"]) {
-  const [w, h] = ratio.split(":").map(Number);
+/** Proporción ancho/alto: la real del archivo o, si no existe, la del marco. */
+function aspect(media: Photo["media"]) {
+  if (media.width && media.height) return media.width / media.height;
+  const [w, h] = media.ratio.split(":").map(Number);
   return w / h;
 }

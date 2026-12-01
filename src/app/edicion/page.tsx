@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ReelGrid } from "@/components/edit/ReelGrid";
 
 const description =
-  "Edición de video de Adriana Chong: reels, videoclips, comerciales y cortometrajes.";
+  "Edición de video de Adriana Chong: motion graphics, composición, spots y supers para TV y contenido para YouTube.";
 
 export const metadata: Metadata = {
   title: "Edición",
