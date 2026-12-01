@@ -1,9 +1,0 @@
-[build]
-  command = "npm run build"
-
-[build.environment]
-  # Next 16 requiere Node >= 20.9.
-  NODE_VERSION = "22"
-
-# El adaptador de Next.js (OpenNext) lo aplica Netlify automáticamente y se actualiza
-# en cada build. No declarar @netlify/plugin-nextjs aquí: eso fija la versión.
