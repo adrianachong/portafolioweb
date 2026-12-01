@@ -2,18 +2,30 @@
 
 import { motion, useMotionValue, useSpring } from "motion/react";
 import type { PointerEvent } from "react";
+import type { Media } from "@/data/types";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { CardBody, FloatingCard, type CardLayout, type FloatingCardProps } from "./FloatingCard";
 
-type CardKey = "photography" | "cinematography" | "editing" | "biography" | "recognitions";
+type CardKey = "photography" | "cinematography" | "editing" | "biography" | "recognitions" | "products";
 
-// Composición desktop inspirada en references/ref-home.png: tarjetas alrededor del título.
+const cover = (src: string, width: number, height: number, es: string, en: string): Media => ({
+  src,
+  width,
+  height,
+  alt: { es, en },
+  ratio: "16:9", // la tarjeta impone su propio ratio
+  kind: "photo",
+});
+
+// Composición desktop inspirada en references/ref-home.png: tarjetas alrededor del título,
+// cerca del centro; la fila inferior (Biografía, Menciones, Productos, Edición) queda bajo el texto.
 const CARDS: Array<{
   key: CardKey;
   href: string;
   size: FloatingCardProps["size"];
   ratio: FloatingCardProps["ratio"];
   media: "cover" | "reel" | "portrait" | "photo";
+  cover: Media;
   layout: CardLayout;
 }> = [
   {
@@ -22,7 +34,8 @@ const CARDS: Array<{
     size: "main",
     ratio: "4:5",
     media: "cover",
-    layout: { position: { left: "4%", top: "15%" }, width: "min(17vw, 270px)", rotate: -5, depth: 1.25, float: { duration: 7, delay: 0 } },
+    cover: cover("/media/photo/long-exposure/03.jpg", 1178, 2048, "Letrero de neón en larga exposición", "Neon sign in long exposure"),
+    layout: { position: { left: "11%", top: "15%" }, width: "min(17vw, 270px)", rotate: -5, depth: 1.25, float: { duration: 7, delay: 0 } },
   },
   {
     key: "cinematography",
@@ -30,7 +43,8 @@ const CARDS: Array<{
     size: "main",
     ratio: "2.39:1",
     media: "reel",
-    layout: { position: { right: "4%", top: "13%" }, width: "min(22vw, 340px)", rotate: 4, depth: 1, float: { duration: 8, delay: 0.6 } },
+    cover: cover("/media/cinema/tmgq/1.jpg", 1920, 1014, "TMGQ — fotograma", "TMGQ — film still"),
+    layout: { position: { right: "7.5%", top: "13%" }, width: "min(20.5vw, 330px)", rotate: 4, depth: 1, float: { duration: 8, delay: 0.6 } },
   },
   {
     key: "editing",
@@ -38,7 +52,8 @@ const CARDS: Array<{
     size: "main",
     ratio: "16:9",
     media: "reel",
-    layout: { position: { right: "7%", bottom: "6%" }, width: "min(20vw, 310px)", rotate: -3, depth: 1.45, float: { duration: 6.5, delay: 1.2 } },
+    cover: cover("/media/video/D8ZJMC2a9C4.jpg", 1280, 720, "Chroma BIC — composición con pantalla verde", "Chroma BIC — green screen compositing"),
+    layout: { position: { right: "11%", bottom: "8%" }, width: "min(20vw, 310px)", rotate: -3, depth: 1.45, float: { duration: 6.5, delay: 1.2 } },
   },
   {
     key: "biography",
@@ -46,7 +61,8 @@ const CARDS: Array<{
     size: "small",
     ratio: "1:1",
     media: "portrait",
-    layout: { position: { left: "8%", bottom: "5%" }, width: "min(12vw, 190px)", rotate: 6, depth: 0.7, float: { duration: 7.5, delay: 0.3 } },
+    cover: cover("/media/about/portrait.jpg", 1365, 1667, "Retrato de Adriana Chong", "Portrait of Adriana Chong"),
+    layout: { position: { left: "13%", bottom: "6%" }, width: "min(12vw, 190px)", rotate: 6, depth: 0.7, float: { duration: 7.5, delay: 0.3 } },
   },
   {
     key: "recognitions",
@@ -54,11 +70,24 @@ const CARDS: Array<{
     size: "small",
     ratio: "16:9",
     media: "photo",
-    layout: { position: { left: "38%", bottom: "3%" }, width: "min(12vw, 190px)", rotate: 4, depth: 0.55, float: { duration: 9, delay: 0.9 } },
+    cover: cover("/media/certs/adobe-photoshop.jpg", 1600, 1238, "Certificado Adobe Photoshop", "Adobe Photoshop certificate"),
+    layout: { position: { left: "32%", bottom: "3%" }, width: "min(12vw, 190px)", rotate: 4, depth: 0.55, float: { duration: 9, delay: 0.9 } },
+  },
+  {
+    key: "products",
+    href: "/productos",
+    size: "small",
+    ratio: "16:9",
+    media: "cover",
+    cover: cover("/media/products/keyboard-pack-editable.jpg", 1920, 1080, "Keyboard Pack Editable", "Keyboard Pack Editable"),
+    layout: { position: { left: "51%", bottom: "4%" }, width: "min(12vw, 190px)", rotate: -4, depth: 0.65, float: { duration: 8.5, delay: 1.5 } },
   },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+const smallKeys = CARDS.filter((c) => c.size === "small").map((c) => c.key);
+const orphanSmall = smallKeys.length % 2 === 1 ? smallKeys[smallKeys.length - 1] : null;
 
 export function HeroHome() {
   const { t } = useI18n();
@@ -90,6 +119,7 @@ export function HeroHome() {
       title: t.home.cards[c.key].title,
       caption: t.home.cards[c.key].caption,
       mediaLabel: t.media[c.media],
+      media: c.cover,
     } satisfies FloatingCardProps,
   }));
 
@@ -171,17 +201,21 @@ export function HeroHome() {
 
         {/* Móvil / tablet: grid */}
         <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:hidden">
-          {cards.map(({ key, props: card }) => (
-            <motion.li
-              key={key}
-              className={card.size === "main" ? "col-span-2 sm:col-span-1" : "col-span-1"}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 + card.index * 0.08, ease }}
-            >
-              <CardBody {...card} ratio={card.size === "main" ? "16:9" : "1:1"} />
-            </motion.li>
-          ))}
+          {cards.map(({ key, props: card }) => {
+            // Las pequeñas van de dos en dos; si sobra una, ocupa todo el ancho para no quedar sola.
+            const wide = card.size === "main" || key === orphanSmall;
+            return (
+              <motion.li
+                key={key}
+                className={wide ? "col-span-2 sm:col-span-1" : "col-span-1"}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.5 + card.index * 0.08, ease }}
+              >
+                <CardBody {...card} ratio={wide ? "16:9" : "1:1"} />
+              </motion.li>
+            );
+          })}
         </ul>
       </div>
     </section>

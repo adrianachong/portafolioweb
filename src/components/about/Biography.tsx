@@ -1,7 +1,7 @@
 "use client";
 
 import { biography } from "@/data/about";
-import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { MediaFrame } from "@/components/ui/MediaFrame";
 import { Reveal } from "@/components/ui/Reveal";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
@@ -18,7 +18,12 @@ export function Biography() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <Reveal className="lg:sticky lg:top-28">
-            <MediaPlaceholder label={t.media.portrait} ratio={biography.portrait.ratio} />
+            <MediaFrame
+              media={biography.portrait}
+              label={t.media.portrait}
+              eager
+              sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, 100vw"
+            />
           </Reveal>
         </div>
 
