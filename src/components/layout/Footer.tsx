@@ -51,9 +51,19 @@ export function Footer() {
               <ArrowUp className="h-3.5 w-3.5" />
             </span>
           </button>
-          <p className="text-xs text-muted">
-            © {new Date().getFullYear()} Adriana Chong. {t.footer.rights}
-          </p>
+          <div className="space-y-1.5 md:text-right">
+            <p className="text-xs text-muted">
+              © {new Date().getFullYear()} Adriana Chong. {t.footer.rights}
+            </p>
+            <a
+              href="https://www.silverwebs.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-white/40 transition-colors duration-300 hover:text-gold"
+            >
+              {t.footer.credit}
+            </a>
+          </div>
         </div>
       </div>
     </footer>

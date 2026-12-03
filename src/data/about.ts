@@ -1,14 +1,15 @@
-import type { Biography, Recognition } from "./types";
+import type { Biography, Localized, Recognition } from "./types";
 
 export const biography: Biography = {
   portrait: {
     src: "/media/about/portrait.jpg",
-    width: 1365,
-    height: 1667,
+    width: 1603,
+    height: 2400,
     alt: { es: "Retrato de Adriana Chong", en: "Portrait of Adriana Chong" },
     ratio: "4:5",
     kind: "photo",
   },
+  cv: "/media/cv/adriana-chong-cv.pdf",
   // Texto original de Adriana (EN); el primer párrafo se muestra destacado.
   paragraphs: [
     {
@@ -29,12 +30,14 @@ export const biography: Biography = {
     },
   ],
   facts: {
-    base: { es: "Ciudad de México, MX", en: "Mexico City, MX" },
+    // Según su CV 2025.
+    base: { es: "Savannah, GA · Guadalajara, MX", en: "Savannah, GA · Guadalajara, MX" },
     disciplines: {
       es: "Fotografía · Cinematografía · Edición",
       en: "Photography · Cinematography · Editing",
     },
     languages: { es: "Español · Inglés", en: "Spanish · English" },
+    education: { es: "SCAD — Licenciatura (BFA) en Cine y TV", en: "SCAD — BFA in Film and TV" },
   },
 };
 
@@ -49,10 +52,73 @@ const cert = (file: string, title: string): Recognition["media"] => ({
   kind: "photo",
 });
 
-// TODO(Adriana): añadir premios y selecciones en festivales cuando los comparta.
+const MONTHS: Array<[string, string]> = [
+  ["ene", "Jan"], ["feb", "Feb"], ["mar", "Mar"], ["abr", "Apr"], ["may", "May"], ["jun", "Jun"],
+  ["jul", "Jul"], ["ago", "Aug"], ["sep", "Sep"], ["oct", "Oct"], ["nov", "Nov"], ["dic", "Dec"],
+];
+
+/** Fecha corta localizada: `date(2025, 4, 12)` → "12 abr 2025" / "Apr 12, 2025"; sin día → "abr 2025". */
+const date = (year: number, month: number, day?: number): Localized => {
+  const [es, en] = MONTHS[month - 1];
+  return day ? { es: `${day} ${es} ${year}`, en: `${en} ${day}, ${year}` } : { es: `${es} ${year}`, en: `${en} ${year}` };
+};
+
+const FLICKR = { es: "Destacada en Flickr Explore", en: "Featured on Flickr Explore" };
+const PHOTOCROWD = { es: "Concurso", en: "Contest" };
+
+const flickr = (photo: string, year: number, month: number, day: number): Recognition => ({
+  id: `rec-flickr-${photo}`,
+  group: "photography",
+  year,
+  date: date(year, month, day),
+  title: FLICKR,
+  event: "Flickr",
+  category: { es: "Selección", en: "Selection" },
+  href: `https://www.flickr.com/photos/195836871@N04/${photo}/`,
+});
+
+const photocrowd = (
+  slug: string,
+  title: Localized,
+  project: string,
+  year: number,
+  month: number,
+): Recognition => ({
+  id: `rec-photocrowd-${slug}`,
+  group: "photography",
+  year,
+  date: date(year, month),
+  title,
+  event: "Photocrowd",
+  category: PHOTOCROWD,
+  project,
+  href: `https://www.photocrowd.com/photos/${slug}/`,
+});
+
+// Reconocimientos y menciones de su portafolio anterior (Google Sites), de lo más reciente a lo más antiguo.
 export const recognitions: Recognition[] = [
   {
+    id: "rec-voyage-atl",
+    group: "press",
+    year: 2026,
+    date: date(2026, 8, 5),
+    title: { es: "Entrevista: Meet Adriana Chong", en: "Interview: Meet Adriana Chong" },
+    event: "VoyageATL",
+    category: { es: "Prensa", en: "Press" },
+    href: "https://voyageatl.com/interview/meet-adriana-chong-of-atlanta",
+  },
+  flickr("54447171931", 2025, 4, 12),
+  photocrowd("tybee-lighthouse-10870051.d29635a1a", { es: "Expert Commended", en: "Expert Commended" }, "Tybee Lighthouse", 2025, 3),
+  photocrowd("succulent-10756161.f118bee2c", { es: "Expert Commended", en: "Expert Commended" }, "Succulent", 2025, 2),
+  photocrowd("celebrating-st-patricks-10749362.00bf2d4dc", { es: "Crowd Top 50%", en: "Crowd Top 50%" }, "Celebrating St. Patrick’s", 2025, 2),
+  photocrowd("bird-on-rocks-10603885.ced289f71", { es: "Judge Commended", en: "Judge Commended" }, "Bird on Rocks", 2025, 1),
+  photocrowd("sunset-in-manzanillo-10603928.afa1026c0", { es: "Judge Merit", en: "Judge Merit" }, "Sunset in Manzanillo", 2025, 1),
+  flickr("54223215200", 2024, 12, 24),
+  photocrowd("coffee-grounds-10603937.0a8207767", { es: "Crowd Top 50%", en: "Crowd Top 50%" }, "Coffee Grounds", 2024, 12),
+  flickr("52329659341", 2022, 9, 3),
+  {
     id: "rec-motion-graphics",
+    group: "certification",
     year: 2025,
     title: { es: "Motion Graphics con After Effects", en: "Motion Graphics with After Effects" },
     event: "LinkedIn Learning",
@@ -61,6 +127,7 @@ export const recognitions: Recognition[] = [
   },
   {
     id: "rec-adobe-photoshop",
+    group: "certification",
     year: 2022,
     title: {
       es: "Adobe Certified Professional — Photoshop",
@@ -72,6 +139,7 @@ export const recognitions: Recognition[] = [
   },
   {
     id: "rec-after-effects",
+    group: "certification",
     year: 2022,
     title: { es: "After Effects esencial", en: "After Effects Essential Training" },
     event: "LinkedIn Learning",
@@ -80,6 +148,7 @@ export const recognitions: Recognition[] = [
   },
   {
     id: "rec-creative-worldbuilding",
+    group: "certification",
     year: 2021,
     title: { es: "Creative Worldbuilding", en: "Creative Worldbuilding" },
     event: "Tecnológico de Monterrey",

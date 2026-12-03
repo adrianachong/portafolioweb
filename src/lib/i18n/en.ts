@@ -46,20 +46,21 @@ export const en = {
       },
       biography: { title: "Biography", caption: "About me" },
       products: {
-        title: "Digital Products",
-        caption: "Templates for editors",
+        title: "Products",
+        caption: "Templates & storyboarding",
       },
       recognitions: {
         title: "Awards & Recognitions",
-        caption: "Certifications and workshops",
+        short: "Awards",
+        caption: "Photography, press & certifications",
       },
     },
   },
   cinema: {
     presents: "Adriana Chong presents",
     title: "Cinematography",
-    creditLeft: { role: "Director of Photography", name: "Adriana Chong" },
-    creditRight: { role: "Camera & Editing", name: "Adriana Chong" },
+    creditLeft: "Director of Photography",
+    creditRight: "Camera & Editing",
     tagline: "Selected works",
     reel: "Reel",
     digital: "Digital Cameras",
@@ -84,6 +85,7 @@ export const en = {
       lens: "Lens",
       year: "Year",
       role: "Role",
+      director: "Director",
     },
   },
   photography: {
@@ -126,11 +128,14 @@ export const en = {
   },
   products: {
     eyebrow: "Shop",
-    title: "Digital Products",
+    title: "Products",
     intro: "Templates and resources I use in my own projects, ready for you to use in yours.",
     includes: "Includes",
-    buy: "Buy on Kit",
-    checkout: "Payment and download are handled securely on Kit.",
+    buy: { kit: "Buy on Kit", amazon: "View on Amazon" },
+    checkout: {
+      kit: "Payment and download are handled securely on Kit.",
+      amazon: "Purchase and shipping are handled by Amazon.",
+    },
   },
   about: {
     eyebrow: "About",
@@ -140,11 +145,18 @@ export const en = {
       base: "Based in",
       disciplines: "Disciplines",
       languages: "Languages",
+      education: "Education",
     },
+    cv: { view: "View CV", download: "Download CV" },
     recognitions: {
       eyebrow: "02 — Track record",
       title: "Awards & Recognitions",
-      intro: "Certifications, workshops and recognitions.",
+      intro: "Photography recognitions, press features and certifications.",
+      groups: {
+        photography: "Photography",
+        press: "Press",
+        certification: "Certifications",
+      },
     },
   },
   contact: {
@@ -187,6 +199,7 @@ export const en = {
     social: "Social",
     rights: "All rights reserved.",
     backToTop: "Back to top",
+    credit: "Site by SilverWebs",
   },
   notFound: {
     title: "Scene not found",

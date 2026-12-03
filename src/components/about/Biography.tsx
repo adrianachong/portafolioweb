@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, Download } from "lucide-react";
 import { biography } from "@/data/about";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,6 +12,7 @@ export function Biography() {
     [t.about.facts.base, l(biography.facts.base)],
     [t.about.facts.disciplines, l(biography.facts.disciplines)],
     [t.about.facts.languages, l(biography.facts.languages)],
+    [t.about.facts.education, l(biography.facts.education)],
   ] as const;
 
   return (
@@ -55,7 +57,7 @@ export function Biography() {
           </div>
 
           <Reveal>
-            <dl className="mt-14 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-3">
+            <dl className="mt-14 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-2">
               {facts.map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">{label}</dt>
@@ -63,6 +65,26 @@ export function Biography() {
                 </div>
               ))}
             </dl>
+            {/* CV: "Ver" abre el visor de PDF del navegador; "Descargar" lo guarda directamente. */}
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a
+                href={biography.cv}
+                target="_blank"
+                rel="noopener"
+                className="group inline-flex items-center gap-3 rounded-full bg-gold px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-ink transition-colors duration-300 hover:bg-gold-deep"
+              >
+                {t.about.cv.view}
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
+              </a>
+              <a
+                href={biography.cv}
+                download="Adriana-Chong-CV.pdf"
+                className="group inline-flex items-center gap-3 rounded-full border border-white/20 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.3em] text-fg transition-colors duration-300 hover:border-gold hover:text-gold"
+              >
+                {t.about.cv.download}
+                <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+              </a>
+            </div>
           </Reveal>
         </div>
       </div>

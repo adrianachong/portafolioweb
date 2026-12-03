@@ -20,6 +20,8 @@ QUALITY = 82
 
 FILM = SRC / "FILM PORTFOLIO"
 PHOTO = SRC / "PHOTO PORTFOLIO MANAGEMENT"
+# Material entregado aparte: retrato actual y CV.
+REFS = ROOT.parent / "references"
 
 # Stills con barras negras (letterbox) de 33 px arriba y abajo.
 LETTERBOX = 33
@@ -78,10 +80,11 @@ VIDEO_THUMBS = {
     "G427izGRcA8": "maxresdefault",  # Modos de enfoque Canon
 }
 
-# Imágenes de los productos digitales (tienda de Kit) → public/media/products/<slug>.jpg.
-# La URL es el og:image de la página del producto.
+# Imágenes de los productos → public/media/products/<slug>.jpg.
+# Kit: og:image de la página del producto. Amazon: imagen principal (#landingImage, data-old-hires).
 PRODUCT_IMAGES = {
     "keyboard-pack-editable": "https://embed.filekitcdn.com/e/vNMAZ2Md5HFuCeBHmrpqqN/fdGwwm8NbTDW4epwhAi2aR",
+    "storyboarding-journal": "https://m.media-amazon.com/images/I/41cRO83pmqL._SL1429_.jpg",
 }
 
 manifest: dict[str, list[int]] = {}
@@ -129,7 +132,7 @@ def main() -> None:
             im = ImageOps.exif_transpose(Image.open(find(PHOTO / folder, stem)))
             save(im, OUT / "photo" / series / f"{i:02d}.jpg")
 
-    save(ImageOps.exif_transpose(Image.open(PHOTO / "Profile Pic.jpg")), OUT / "about" / "portrait.jpg")
+    save(ImageOps.exif_transpose(Image.open(REFS / "AdrianaChongPersonalPhoto.jpg")), OUT / "about" / "portrait.jpg")
 
     for name, file in CERTS.items():
         save(Image.open(SRC / "POST PORTFOLIO" / "Certifications" / file), OUT / "certs" / f"{name}.jpg", 1600)
@@ -139,6 +142,10 @@ def main() -> None:
 
     for slug, url in PRODUCT_IMAGES.items():
         download(url, OUT / "products" / f"{slug}.jpg")
+
+    cv = OUT / "cv" / "adriana-chong-cv.pdf"
+    cv.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(REFS / "Adriana Chong Cinematographer 2025.pdf", cv)
 
     zine = OUT / "zine" / "ghosts-of-savannah.pdf"
     zine.parent.mkdir(parents=True, exist_ok=True)

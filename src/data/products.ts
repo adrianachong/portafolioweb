@@ -1,11 +1,13 @@
 import type { DigitalProduct } from "./types";
 
-// Catálogo de la tienda de Kit (adriana-chong.kit.com). Para añadir un producto: copiar sus datos de la
-// página de Kit y su og:image a PRODUCT_IMAGES en scripts/optimize-media.py.
+// Catálogo: plantillas de la tienda de Kit (adriana-chong.kit.com) y libros de Adriana en Amazon.
+// Para añadir un producto: copiar sus datos de la página de compra y su imagen a PRODUCT_IMAGES
+// en scripts/optimize-media.py.
 export const products: DigitalProduct[] = [
   {
     id: "keyboard-pack-editable",
     title: "Keyboard Pack Editable",
+    store: "kit",
     url: "https://adriana-chong.kit.com/products/keyboard-pack-editable",
     price: { amount: 1500, currency: "USD" },
     software: "DaVinci Resolve · Fusion",
@@ -32,9 +34,42 @@ export const products: DigitalProduct[] = [
       kind: "photo",
     },
   },
+  {
+    id: "storyboarding-journal",
+    title: "Storyboarding Journal",
+    store: "amazon",
+    url: "https://www.amazon.com/dp/B09CB5X7V7",
+    software: "Storyboard · 308 pp.",
+    description: {
+      es: "Cuaderno de storyboard para principiantes, con una guía breve de composición y ángulos de cámara para empezar a planear tus tomas.",
+      en: "A storyboarding journal for beginners, with a short composition and camera-angle guide to help you start planning your shots.",
+    },
+    includes: [
+      {
+        es: "Guía ilustrada de composición y ángulos de cámara.",
+        en: "Illustrated composition and camera-angle guide.",
+      },
+      {
+        es: "300 páginas con recuadros 16:9, espacio para escena, número de toma y duración, y líneas para notas.",
+        en: "300 pages of 16:9 boxes with space for scene, shot number and duration, plus lines for notes.",
+      },
+      {
+        es: "Leyenda en cada página para marcar movimientos de cámara y acción.",
+        en: "A legend on every page for labeling camera movement and action.",
+      },
+    ],
+    media: {
+      src: "/media/products/storyboarding-journal.jpg",
+      width: 1000,
+      height: 1429,
+      alt: { es: "Portada de Storyboarding Journal", en: "Storyboarding Journal cover" },
+      ratio: "3:4",
+      kind: "photo",
+    },
+  },
 ];
 
-export function formatPrice({ amount, currency }: DigitalProduct["price"]) {
+export function formatPrice({ amount, currency }: NonNullable<DigitalProduct["price"]>) {
   const value = amount % 100 === 0 ? String(amount / 100) : (amount / 100).toFixed(2);
   return `$${value} ${currency}`;
 }

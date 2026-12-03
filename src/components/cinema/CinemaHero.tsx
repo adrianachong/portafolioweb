@@ -10,12 +10,14 @@ import { useI18n } from "@/lib/i18n/I18nProvider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-function Credit({ role, name, align }: { role: string; name: string; align: "left" | "right" }) {
+// Sólo el rol: el nombre de Adriana aparece una vez, en "Adriana Chong presenta".
+function Credit({ role, align }: { role: string; align: "left" | "right" }) {
   return (
-    <div className={align === "left" ? "md:text-right" : "md:text-left"}>
-      <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-gold sm:text-[11px]">{role}</p>
-      <p className="mt-1 text-[10px] font-light uppercase tracking-[0.35em] text-gold/90 sm:text-[11px]">{name}</p>
-    </div>
+    <p
+      className={`text-[10px] font-bold uppercase tracking-[0.35em] text-gold sm:text-[11px] ${align === "left" ? "md:text-right" : "md:text-left"}`}
+    >
+      {role}
+    </p>
   );
 }
 
@@ -79,14 +81,14 @@ export function CinemaHero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2, delay: 0.9, ease }}
           >
-            <Credit align="left" {...t.cinema.creditLeft} />
+            <Credit align="left" role={t.cinema.creditLeft} />
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, letterSpacing: "0.12em", filter: "blur(10px)" }}
             animate={{ opacity: 1, letterSpacing: "-0.02em", filter: "blur(0px)" }}
             transition={{ duration: 1.6, delay: 0.1, ease }}
-            className="origin-center scale-y-[1.45] py-[0.2em] text-center font-display text-[clamp(2.4rem,7.4vw,8.25rem)] font-medium uppercase leading-none text-gold [text-shadow:0_4px_40px_rgb(0_0_0/0.45)]"
+            className="min-w-0 origin-center scale-y-[1.45] whitespace-nowrap py-[0.2em] text-center font-display text-[clamp(1.75rem,8.6vw,3rem)] md:text-[clamp(2.4rem,7.4vw,8.25rem)] font-medium uppercase leading-none text-gold [text-shadow:0_4px_40px_rgb(0_0_0/0.45)]"
           >
             {t.cinema.title}
           </motion.h1>
@@ -97,7 +99,7 @@ export function CinemaHero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2, delay: 0.9, ease }}
           >
-            <Credit align="right" {...t.cinema.creditRight} />
+            <Credit align="right" role={t.cinema.creditRight} />
           </motion.div>
 
           {/* Créditos en móvil */}
@@ -107,8 +109,8 @@ export function CinemaHero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.9 }}
           >
-            <Credit align="left" {...t.cinema.creditLeft} />
-            <Credit align="right" {...t.cinema.creditRight} />
+            <Credit align="left" role={t.cinema.creditLeft} />
+            <Credit align="right" role={t.cinema.creditRight} />
           </motion.div>
         </div>
 
