@@ -37,9 +37,11 @@ export type CinemaProject = {
   format: CinemaFormat;
   title: string;
   camera: string;
-  lens: string;
+  /** Opcional: la fila "Lente" de la ficha sólo se muestra si hay dato. */
+  lens?: string;
   year: number;
   role: Localized;
+  director?: string;
   description: Localized;
   cover: Media;
   stills: Media[];
@@ -92,34 +94,46 @@ export type EditProject = {
 
 export type Biography = {
   portrait: Media;
+  /** CV en PDF (public/media/cv). */
+  cv: string;
   paragraphs: Localized[];
   facts: {
     base: Localized;
     disciplines: Localized;
     languages: Localized;
+    education: Localized;
   };
 };
 
+/** Bloques en los que se agrupa /sobre-mi#reconocimientos. */
+export type RecognitionGroup = "photography" | "press" | "certification";
+
 export type Recognition = {
   id: string;
+  group: RecognitionGroup;
   year: number;
+  /** Fecha visible junto al evento (p. ej. "abr 2025"). */
+  date?: Localized;
   title: Localized;
   event: string;
   category: Localized;
   project?: string;
+  /** Página pública del reconocimiento (foto premiada, entrevista…). */
+  href?: string;
   /** Imagen del certificado o diploma. */
   media?: Media;
 };
 
-/** Producto digital a la venta en la tienda de Kit de Adriana. */
+/** Producto a la venta: plantillas en la tienda de Kit o libros en Amazon. */
 export type DigitalProduct = {
   id: string;
   title: string;
-  /** Página de compra (Kit). */
+  store: "kit" | "amazon";
+  /** Página de compra. */
   url: string;
-  /** Precio en centavos, como lo guarda Kit. */
-  price: { amount: number; currency: string };
-  /** Programa con el que se usa (p. ej. "DaVinci Resolve"). */
+  /** Precio en centavos, como lo guarda Kit. Sin él no se muestra (Amazon lo cambia por país). */
+  price?: { amount: number; currency: string };
+  /** Etiqueta sobre el título: programa con el que se usa o formato (p. ej. "DaVinci Resolve"). */
   software: string;
   description: Localized;
   includes: Localized[];

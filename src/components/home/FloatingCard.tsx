@@ -13,6 +13,8 @@ export type CardSize = "main" | "small";
 export type FloatingCardProps = {
   href: string;
   title: string;
+  /** Título corto para tarjetas angostas (móvil). */
+  shortTitle?: string;
   caption: string;
   mediaLabel: string;
   /** Imagen de la tarjeta; se recorta al `ratio` de la tarjeta. */
@@ -20,6 +22,8 @@ export type FloatingCardProps = {
   ratio: AspectRatio;
   size: CardSize;
   index: number;
+  /** Sólo título, sin caption ni flecha (tarjetas pequeñas de móvil). */
+  compact?: boolean;
 };
 
 export type CardLayout = {
@@ -69,8 +73,19 @@ export function FloatingCard({
   );
 }
 
-/** Contenido visual compartido entre desktop (flotante) y móvil (grid). */
-export function CardBody({ href, title, caption, mediaLabel, media, ratio, size, index, className }: FloatingCardProps & { className?: string }) {
+/** Contenido visual de la tarjeta (composición flotante de desktop y de móvil). */
+export function CardBody({
+  href,
+  title,
+  caption,
+  mediaLabel,
+  media,
+  ratio,
+  size,
+  index,
+  compact,
+  className,
+}: FloatingCardProps & { className?: string }) {
   const main = size === "main";
 
   return (
@@ -96,27 +111,34 @@ export function CardBody({ href, title, caption, mediaLabel, media, ratio, size,
             />
           </div>
         </div>
-        <div className={cn("flex items-end justify-between gap-3", main ? "px-2 pb-1.5 pt-3.5" : "px-1.5 pb-1 pt-2.5")}>
+        <div
+          className={cn(
+            "flex items-end justify-between gap-3",
+            main ? "px-2 pb-1.5 pt-3.5" : compact ? "px-1 pb-0.5 pt-2" : "px-1.5 pb-1 pt-2.5",
+          )}
+        >
           <div className="min-w-0">
             <h2
               className={cn(
                 "font-display leading-tight tracking-tight text-fg transition-colors duration-300 group-hover:text-gold",
-                main ? "text-2xl" : "text-sm xl:text-base",
+                main ? "text-2xl" : compact ? "text-[13px] leading-snug" : "text-sm xl:text-base",
               )}
             >
               {title}
             </h2>
-            <p className={cn("mt-0.5 truncate text-muted", main ? "text-xs" : "text-[10px]")}>{caption}</p>
+            {!compact && <p className={cn("mt-0.5 truncate text-muted", main ? "text-xs" : "text-[10px]")}>{caption}</p>}
           </div>
-          <span
-            className={cn(
-              "flex shrink-0 items-center justify-center rounded-full border border-white/15 text-muted transition-all duration-300",
-              "group-hover:rotate-45 group-hover:border-gold group-hover:bg-gold group-hover:text-ink",
-              main ? "h-8 w-8" : "h-6 w-6",
-            )}
-          >
-            <ArrowUpRight className={main ? "h-4 w-4" : "h-3 w-3"} />
-          </span>
+          {!compact && (
+            <span
+              className={cn(
+                "flex shrink-0 items-center justify-center rounded-full border border-white/15 text-muted transition-all duration-300",
+                "group-hover:rotate-45 group-hover:border-gold group-hover:bg-gold group-hover:text-ink",
+                main ? "h-8 w-8" : "h-6 w-6",
+              )}
+            >
+              <ArrowUpRight className={main ? "h-4 w-4" : "h-3 w-3"} />
+            </span>
+          )}
         </div>
       </Link>
     </motion.div>

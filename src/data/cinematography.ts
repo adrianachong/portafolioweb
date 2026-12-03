@@ -12,19 +12,26 @@ const stills = (slug: string, title: string, size: [number, number]): Media[] =>
     kind: "photo",
   }));
 
-// TODO(Adriana): confirmar cámara, lente, año, rol, sinopsis y enlace de video de cada proyecto digital.
-const PENDING = "—";
+// Datos de su portafolio anterior (Google Sites: cámara, rol, dirección y reparto) y de su CV 2025
+// (references/Adriana Chong Cinematographer 2025.pdf: año y notas de Parapsycho, Tamagotchi y TMGQ).
+// Sin lente publicada: la fila se oculta. Parapsycho, Dior y Retrato de un Perro no indican cámara; se les
+// asignó RED Komodo, la que más usa (4 de los 6 cortos documentados).
+// TODO(Adriana): confirmar la cámara de Parapsycho, Dior y Retrato de un Perro, y el año de The Timekeeper,
+// Crush Confessions y Dior (2025 = fecha de los stills).
+const RED_KOMODO = "RED Komodo";
 
 function digital(
   id: string,
   slug: string,
   title: string,
   size: [number, number],
-  role: CinemaProject["role"],
+  year: number,
+  camera: string,
+  director: string,
   description: CinemaProject["description"],
 ): CinemaProject {
   const [cover, ...rest] = stills(slug, title, size);
-  return { id, slug, format: "digital", title, camera: PENDING, lens: PENDING, year: 2025, role, description, cover, stills: rest };
+  return { id, slug, format: "digital", title, camera, year, role: DP, director, description, cover, stills: rest };
 }
 
 const DP = { es: "Dirección de fotografía", en: "Director of Photography" };
@@ -37,11 +44,11 @@ export const cinemaProjects: CinemaProject[] = [
     slug: "retrato-de-un-perro",
     format: "digital",
     title: "Retrato de un Perro",
-    camera: PENDING,
-    lens: PENDING,
+    camera: RED_KOMODO,
     year: 2026,
-    // TODO(Adriana): confirmar su rol en el corto.
+    // Según la entrevista de VoyageATL, lo dirigió y lo fotografió ella.
     role: { es: "Dirección, fotografía y edición", en: "Director, Cinematographer & Editor" },
+    director: "Adriana Chong",
     description: {
       es: "Una joven artista depende de su computadora como referencia para completar su dibujo. Cuando la batería se agota, tiene que seguir sólo con su imaginación… y descubre que su creatividad puede llevarla más lejos de lo que creía.",
       en: "A young artist relies on her computer as a reference to finish her drawing. When the battery dies, she has to carry on with only her imagination… and discovers her creativity can take her further than she thought.",
@@ -50,29 +57,29 @@ export const cinemaProjects: CinemaProject[] = [
     stills: [],
     videoUrl: youtubeUrl("vL-zcP5c_eI"),
   },
-  digital("cin-01", "tmgq", "TMGQ", LETTERBOX, DP, {
-    es: "Cortometraje de ficción rodado en exteriores, entre bosque y luz natural.",
-    en: "Fiction short shot on location, between forest and natural light.",
+  digital("cin-01", "tmgq", "The Morning Glory Queen", LETTERBOX, 2024, RED_KOMODO, "Logan Gould", {
+    es: "Cortometraje con Joy Alexandra como la Morning Glory Queen y Sierra Walker como Poppy. Rodado con luz natural; el blocking crea distintas composiciones dentro de un mismo plano y el diseño de planos da la sensación de varias locaciones.",
+    en: "Short film starring Joy Alexandra as the Morning Glory Queen and Sierra Walker as Poppy. Shot with natural light; blocking creates different compositions within the same shot, and the shot design suggests several locations.",
   }),
-  digital("cin-02", "the-timekeeper", "The Timekeeper", LETTERBOX, DP, {
-    es: "Cortometraje de ficción de tonos cálidos sobre el tiempo y la escritura. Dirigido por Isa Kallstrand.",
-    en: "Warm-toned fiction short about time and writing. Directed by Isa Kallstrand.",
+  digital("cin-02", "the-timekeeper", "The Timekeeper", LETTERBOX, 2025, RED_KOMODO, "Isa Kallstrand", {
+    es: "Cortometraje de ficción de tonos cálidos con Hayden Weiss como el Guardián del Tiempo, Isa Arredondo como Mary Lou y Gabriel Walker como la Muerte.",
+    en: "Warm-toned fiction short with Hayden Weiss as The Timekeeper, Isa Arredondo as Mary Lou and Gabriel Walker as Death.",
   }),
-  digital("cin-03", "parapsycho", "Parapsycho", FULL_HD, DP, {
-    es: "Cortometraje de ficción con caracterización y exteriores de día.",
-    en: "Fiction short with character make-up and daytime exteriors.",
+  digital("cin-03", "parapsycho", "Parapsycho", FULL_HD, 2024, RED_KOMODO, "Liam McMullen", {
+    es: "Cortometraje con Jak Ketron (Cody), Austyn Finley (Reese) y Noah Estes como la Entidad. Escenas de día, de noche y en exteriores, con cámara en mano para transmitir la inestabilidad mental del personaje.",
+    en: "Short film with Jak Ketron (Cody), Austyn Finley (Reese) and Noah Estes as the Entity. Day, night and outdoor scenes, with handheld camera work to convey the instability of the character’s mind.",
   }),
-  digital("cin-04", "crush-confessions", "Crush Confessions", LETTERBOX, DP, {
-    es: "Cortometraje de ficción íntimo, rodado en interiores.",
-    en: "Intimate fiction short shot in interiors.",
+  digital("cin-04", "crush-confessions", "Crush Confessions", LETTERBOX, 2025, RED_KOMODO, "Lucca Vieira", {
+    es: "Cortometraje íntimo en interiores con Kiahna Melella (Jenna) y Meredith Iodice (la experta en amor). El color final es de Estelle Brulé; estos fotogramas los etalonó Adriana.",
+    en: "Intimate interior short with Kiahna Melella (Jenna) and Meredith Iodice (Love Expert). Final grade by Estelle Brulé; these stills were graded by Adriana.",
   }),
-  digital("cin-05", "dior", "Dior", LETTERBOX, { es: "Cinefotógrafa", en: "Cinematographer" }, {
-    es: "Pieza comercial de producto con estética editorial.",
-    en: "Product commercial with an editorial look.",
+  digital("cin-05", "dior", "Dior Ad", LETTERBOX, 2025, RED_KOMODO, "Sanjana Koneru", {
+    es: "Comercial de un cuaderno Dior para una clase de gestión de marcas de lujo: piano, banca y estética editorial.",
+    en: "Dior notebook commercial for a luxury brand management class: piano, bench and an editorial look.",
   }),
-  digital("cin-06", "tamagotchi", "Tamagotchi", FULL_HD, { es: "Cinefotógrafa", en: "Cinematographer" }, {
-    es: "Pieza comercial de producto: color pastel y detalle en macro.",
-    en: "Product commercial: pastel color and macro detail.",
+  digital("cin-06", "tamagotchi", "Tamagotchi Ad", FULL_HD, 2024, RED_KOMODO, "Logan Gould", {
+    es: "Comercial de mesa para una clase de producción comercial. Una transición de luz de noche a día marca el paso del tiempo, y los detalles del juguete y la decoración se capturaron sin lentes especializados.",
+    en: "Tabletop commercial for a commercial production class. A night-to-day lighting transition marks the passage of time, and the tiny details of the toy and set were captured without specialized lenses.",
   }),
 ];
 

@@ -404,8 +404,8 @@
     1080
   ],
   "/media/about/portrait.jpg": [
-    1365,
-    1667
+    1603,
+    2400
   ],
   "/media/certs/after-effects-2021.jpg": [
     1600,
@@ -466,5 +466,9 @@
   "/media/products/keyboard-pack-editable.jpg": [
     1920,
     1080
+  ],
+  "/media/products/storyboarding-journal.jpg": [
+    1000,
+    1429
   ]
 }

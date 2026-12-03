@@ -3,15 +3,16 @@
 import type { CinemaProject } from "@/data/types";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
-/** Ficha técnica estilo créditos: Título, Cámara, Lente, Año, Rol. */
+/** Ficha técnica estilo créditos: Título, Cámara, Lente (si hay dato), Año, Rol y Dirección. */
 export function TechSheet({ project }: { project: CinemaProject }) {
   const { t, l } = useI18n();
   const rows = [
     [t.cinema.sheet.camera, project.camera],
-    [t.cinema.sheet.lens, project.lens],
+    ...(project.lens ? [[t.cinema.sheet.lens, project.lens] as const] : []),
     [t.cinema.sheet.year, String(project.year)],
     [t.cinema.sheet.role, l(project.role)],
-  ] as const;
+    ...(project.director ? [[t.cinema.sheet.director, project.director] as const] : []),
+  ];
 
   return (
     <div>

@@ -44,20 +44,21 @@ export const es = {
       },
       biography: { title: "Biografía", caption: "Sobre mí" },
       products: {
-        title: "Productos Digitales",
-        caption: "Plantillas para editores",
+        title: "Productos",
+        caption: "Plantillas y storyboard",
       },
       recognitions: {
         title: "Menciones y Reconocimientos",
-        caption: "Certificaciones y talleres",
+        short: "Menciones",
+        caption: "Fotografía, prensa y certificaciones",
       },
     },
   },
   cinema: {
     presents: "Adriana Chong presenta",
     title: "Cinematografía",
-    creditLeft: { role: "Dirección de fotografía", name: "Adriana Chong" },
-    creditRight: { role: "Cámara & Edición", name: "Adriana Chong" },
+    creditLeft: "Dirección de fotografía",
+    creditRight: "Cámara & Edición",
     tagline: "Selección de trabajos",
     reel: "Reel",
     digital: "Cámaras Digitales",
@@ -82,6 +83,7 @@ export const es = {
       lens: "Lente",
       year: "Año",
       role: "Rol",
+      director: "Dirección",
     },
   },
   photography: {
@@ -124,12 +126,15 @@ export const es = {
   },
   products: {
     eyebrow: "Tienda",
-    title: "Productos Digitales",
+    title: "Productos",
     intro:
       "Plantillas y recursos que uso en mis propios proyectos, listos para que los uses en los tuyos.",
     includes: "Incluye",
-    buy: "Comprar en Kit",
-    checkout: "El pago y la descarga se hacen de forma segura en Kit.",
+    buy: { kit: "Comprar en Kit", amazon: "Ver en Amazon" },
+    checkout: {
+      kit: "El pago y la descarga se hacen de forma segura en Kit.",
+      amazon: "La compra y el envío los gestiona Amazon.",
+    },
   },
   about: {
     eyebrow: "Sobre mí",
@@ -139,11 +144,18 @@ export const es = {
       base: "Base",
       disciplines: "Disciplinas",
       languages: "Idiomas",
+      education: "Formación",
     },
+    cv: { view: "Ver CV", download: "Descargar CV" },
     recognitions: {
       eyebrow: "02 — Trayectoria",
       title: "Menciones y Reconocimientos",
-      intro: "Certificaciones, talleres y reconocimientos.",
+      intro: "Reconocimientos de fotografía, apariciones en prensa y certificaciones.",
+      groups: {
+        photography: "Fotografía",
+        press: "Prensa",
+        certification: "Certificaciones",
+      },
     },
   },
   contact: {
@@ -186,6 +198,7 @@ export const es = {
     social: "Redes",
     rights: "Todos los derechos reservados.",
     backToTop: "Volver arriba",
+    credit: "Sitio por SilverWebs",
   },
   notFound: {
     title: "Escena no encontrada",
