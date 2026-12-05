@@ -19,6 +19,8 @@ export type FloatingCardProps = {
   mediaLabel: string;
   /** Imagen de la tarjeta; se recorta al `ratio` de la tarjeta. */
   media: Media;
+  /** Clases extra para la imagen, p. ej. `object-position` para encuadrar un retrato. */
+  imgClassName?: string;
   ratio: AspectRatio;
   size: CardSize;
   index: number;
@@ -80,6 +82,7 @@ export function CardBody({
   caption,
   mediaLabel,
   media,
+  imgClassName,
   ratio,
   size,
   index,
@@ -107,6 +110,7 @@ export function CardBody({
               label={mediaLabel}
               showRatio={main}
               eager={index < 2}
+              imgClassName={imgClassName}
               sizes={main ? "(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 190px, 50vw"}
             />
           </div>

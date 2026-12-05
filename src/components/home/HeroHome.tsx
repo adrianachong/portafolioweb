@@ -22,7 +22,8 @@ const M_WIDTH = "min(27vw, 150px)";
 const M_CENTER = "calc(50% - min(13.5vw, 75px))";
 
 // Composición inspirada en references/ref-home.png: tarjetas alrededor del título, cerca del centro.
-// Desktop: la fila inferior (Biografía, Menciones, Productos, Edición) queda bajo el texto.
+// Desktop: la fila inferior (Productos, Menciones, Biografía, Edición) queda bajo el texto; Biografía va
+// lejos de Fotografía para que ninguna tarjeta tape el retrato.
 // Móvil (`mobile`): tarjetas pequeñas, tres arriba y tres abajo; si la pantalla es baja quedan detrás del nombre.
 const CARDS: Array<{
   key: CardKey;
@@ -31,6 +32,7 @@ const CARDS: Array<{
   ratio: FloatingCardProps["ratio"];
   media: "cover" | "reel" | "portrait" | "photo";
   cover: Media;
+  imgClassName?: string;
   layout: CardLayout;
   mobile: CardLayout & { ratio: FloatingCardProps["ratio"] };
 }> = [
@@ -71,7 +73,8 @@ const CARDS: Array<{
     ratio: "1:1",
     media: "portrait",
     cover: cover("/media/about/portrait.jpg", 1603, 2400, "Retrato de Adriana Chong", "Portrait of Adriana Chong"),
-    layout: { position: { left: "13%", bottom: "6%" }, width: "min(12vw, 190px)", rotate: 6, depth: 0.7, float: { duration: 7.5, delay: 0.3 } },
+    imgClassName: "object-[50%_18%]", // retrato vertical: la cara completa dentro del cuadro 1:1
+    layout: { position: { left: "51%", bottom: "2%" }, width: "min(12vw, 190px)", rotate: -1.5, depth: 0.8, float: { duration: 7.5, delay: 0.3 } },
     mobile: { ratio: "1:1", position: { left: "5%", bottom: "6%" }, width: M_WIDTH, rotate: 5, depth: 1, float: { duration: 7.5, delay: 0.3 } },
   },
   {
@@ -91,7 +94,7 @@ const CARDS: Array<{
     ratio: "16:9",
     media: "cover",
     cover: cover("/media/products/keyboard-pack-editable.jpg", 1920, 1080, "Keyboard Pack Editable", "Keyboard Pack Editable"),
-    layout: { position: { left: "51%", bottom: "4%" }, width: "min(12vw, 190px)", rotate: -4, depth: 0.65, float: { duration: 8.5, delay: 1.5 } },
+    layout: { position: { left: "13%", bottom: "6%" }, width: "min(12vw, 190px)", rotate: 6, depth: 0.7, float: { duration: 8.5, delay: 1.5 } },
     mobile: { ratio: "1:1", position: { right: "5%", bottom: "7%" }, width: M_WIDTH, rotate: -5, depth: 1, float: { duration: 8.5, delay: 1.5 } },
   },
 ];
@@ -133,6 +136,7 @@ export function HeroHome() {
         caption: text.caption,
         mediaLabel: t.media[c.media],
         media: c.cover,
+        imgClassName: c.imgClassName,
       } satisfies FloatingCardProps,
     };
   });

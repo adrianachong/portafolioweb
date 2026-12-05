@@ -84,7 +84,7 @@ export function ProjectGrid({ format, id }: { format: CinemaFormat; id: string }
   const copy = t.cinema.sections[format];
 
   return (
-    <section id={id} className="scroll-mt-24 border-t border-white/10 py-24 md:py-32">
+    <section id={id} className="film-edge scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
         <Reel reel={cinemaReels[format]} />

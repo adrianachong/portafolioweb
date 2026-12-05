@@ -45,18 +45,26 @@
   }
 }
 
-/* Resplandor animado del Home: degradado que sube desde abajo y pasa de morado a rojo y a turquesa
-   (referencia de Adriana: references/Fondo.jpg). Tres capas se funden con `opacity` y el conjunto
-   respira con `transform`; sin `filter: blur`, para que la animación se quede en el compositor. */
+/* Resplandor animado del Home: degradado que sube desde abajo hasta detrás del nombre y pasa de morado
+   a rojo y a turquesa (referencia de Adriana: references/Fondo.jpg). Cada capa lleva un resplandor
+   inferior (con parada intermedia, sin escalones) y uno tenue en el centro. Las tres capas se funden con
+   `opacity` y el conjunto respira con `transform`; sin `filter: blur`, para que la animación se quede
+   en el compositor. */
 @layer components {
   .aurora {
     position: absolute;
-    inset: auto 0 0;
-    height: 85%;
+    inset: 0;
     pointer-events: none;
-    mask-image: linear-gradient(to top, black 30%, transparent);
+    mask-image: linear-gradient(to top, black 40%, rgb(0 0 0 / 0.6) 65%, transparent 92%);
     animation: aurora-drift 14s ease-in-out infinite alternate;
     will-change: transform;
+  }
+
+  /* Desktop: la capa se estira hacia arriba (los radiales miden en % de su alto) para que el color pase de la mitad */
+  @media (width >= 64rem) {
+    .aurora {
+      inset: -30% 0 0;
+    }
   }
 
   .aurora > span {
@@ -69,20 +77,23 @@
 
   .aurora > span:nth-child(1) {
     background:
-      radial-gradient(ellipse 70% 75% at 50% 100%, rgb(139 44 245 / 0.9), transparent 70%),
+      radial-gradient(ellipse 45% 30% at 50% 50%, rgb(139 44 245 / 0.28), transparent 70%),
+      radial-gradient(ellipse 80% 95% at 50% 100%, rgb(139 44 245 / 0.85), rgb(139 44 245 / 0.25) 45%, transparent 75%),
       radial-gradient(ellipse 45% 35% at 78% 96%, rgb(76 29 149 / 0.8), transparent 70%);
   }
 
   .aurora > span:nth-child(2) {
     background:
-      radial-gradient(ellipse 65% 70% at 45% 100%, rgb(255 42 77 / 0.85), transparent 70%),
+      radial-gradient(ellipse 45% 30% at 50% 50%, rgb(255 42 77 / 0.22), transparent 70%),
+      radial-gradient(ellipse 75% 90% at 45% 100%, rgb(255 42 77 / 0.8), rgb(255 42 77 / 0.22) 45%, transparent 75%),
       radial-gradient(ellipse 75% 28% at 50% 104%, rgb(91 33 182 / 0.9), transparent 70%);
     animation-delay: -12s;
   }
 
   .aurora > span:nth-child(3) {
     background:
-      radial-gradient(ellipse 70% 75% at 55% 100%, rgb(62 138 150 / 0.85), transparent 70%),
+      radial-gradient(ellipse 45% 30% at 50% 50%, rgb(62 138 150 / 0.28), transparent 70%),
+      radial-gradient(ellipse 80% 95% at 55% 100%, rgb(62 138 150 / 0.8), rgb(62 138 150 / 0.25) 45%, transparent 75%),
       radial-gradient(ellipse 45% 35% at 22% 96%, rgb(49 46 129 / 0.8), transparent 70%);
     animation-delay: -6s;
   }
@@ -113,10 +124,45 @@
 
 @keyframes aurora-drift {
   from {
-    transform: translateY(6%) scale(1);
+    transform: translateY(3%) scale(1);
   }
   to {
     transform: translateY(0) scale(1.08);
+  }
+}
+
+/* Separador de sección tipo película de 16 mm: franja con perforaciones, muy tenue, en el borde superior */
+@utility film-edge {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 18px;
+    pointer-events: none;
+    border-block: 1px solid rgb(255 255 255 / 0.07);
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><rect x='5' y='2.5' width='6' height='4' rx='1' fill='white' fill-opacity='0.13'/><rect x='5' y='9.5' width='6' height='4' rx='1' fill='white' fill-opacity='0.13'/></svg>")
+      repeat-x center / 16px 16px;
+  }
+}
+
+/* Marcas de visor de MediaFrame: aparecen al pasar el mouse sobre el medio o sobre el enlace/botón que lo contiene */
+@layer components {
+  .viewfinder {
+    opacity: 0;
+    transform: scale(1.04);
+    transition:
+      opacity 0.3s ease,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    :is(a, button, .vf-host):hover .viewfinder {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 }
 

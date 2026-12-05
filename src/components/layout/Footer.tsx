@@ -12,7 +12,7 @@ export function Footer() {
   const lenis = useLenis();
 
   return (
-    <footer className="relative mt-auto border-t border-white/10 bg-ink-soft">
+    <footer className="film-edge mt-auto bg-ink-soft">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-12">
         <div className="md:col-span-6">
           <Link href="/" className="font-display text-4xl tracking-tight hover:text-gold sm:text-5xl">

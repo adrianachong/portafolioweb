@@ -83,7 +83,13 @@ export function Lightbox({ photos, index, onClose, onNavigate }: Props) {
                 maxWidth: `calc((100svh - 12rem) * ${aspect(photo.media)})`,
               }}
             >
-              <MediaFrame media={photo.media} label={t.media.photo} fit="natural" sizes="(min-width: 1024px) 1024px, 100vw" />
+              <MediaFrame
+                media={photo.media}
+                label={t.media.photo}
+                fit="natural"
+                sizes="(min-width: 1024px) 1024px, 100vw"
+                viewfinder={false}
+              />
             </div>
             <figcaption className="mt-5 flex w-full max-w-3xl items-baseline justify-between gap-4 text-sm">
               <span>

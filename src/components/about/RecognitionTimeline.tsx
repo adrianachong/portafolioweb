@@ -48,7 +48,7 @@ function RecognitionItem({ recognition: r, index }: { recognition: Recognition; 
             aria-label={l(r.media.alt)}
             className="block w-24 shrink-0 overflow-hidden rounded-sm border border-white/10 opacity-70 transition-[opacity,border-color] duration-300 hover:border-gold hover:opacity-100 sm:w-28"
           >
-            <MediaFrame media={{ ...r.media, ratio: "4:3" }} label="" sizes="112px" />
+            <MediaFrame media={{ ...r.media, ratio: "4:3" }} label="" sizes="112px" viewfinder={false} />
           </a>
         )}
       </div>
@@ -60,7 +60,7 @@ export function RecognitionTimeline() {
   const { t } = useI18n();
 
   return (
-    <section id="reconocimientos" className="scroll-mt-24 border-t border-white/10 py-24 md:py-32">
+    <section id="reconocimientos" className="film-edge scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           eyebrow={t.about.recognitions.eyebrow}
