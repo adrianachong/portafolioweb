@@ -10,7 +10,7 @@ import shutil
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT.parent / "FotosProporcionadas"
@@ -116,6 +116,38 @@ def find(folder: Path, stem: str) -> Path:
     return matches[0]
 
 
+def og_image() -> None:
+    """Imagen Open Graph 1200×630 (convención de Next: src/app/opengraph-image.jpg).
+
+    Panel oscuro con el nombre en Bodoni a la izquierda y el retrato de Adriana a la derecha, fundido
+    hacia el panel. La cara queda cerca del centro, porque WhatsApp recorta la vista previa a un cuadrado
+    central. Las fuentes son las Bodoni MT de Windows; si no están, la imagen sale sin texto.
+    """
+    w, h = 1200, 630
+    photo = ImageOps.exif_transpose(Image.open(REFS / "AdrianaChongPersonalPhoto.jpg")).convert("RGB")
+    # Del pelo al pecho (la cara ocupa ~10–42 % del alto), a lo ancho completo.
+    top, bottom = round(photo.height * 0.04), round(photo.height * 0.53)
+    portrait = photo.crop((0, top, photo.width, bottom))
+    portrait = portrait.resize((round(portrait.width * h / portrait.height), h), Image.Resampling.LANCZOS)
+    left = w - portrait.width
+
+    og = Image.new("RGB", (w, h), (7, 7, 7))
+    # Borde izquierdo del retrato fundido al negro (#070707) en sus primeros 300 px.
+    fade = Image.new("L", portrait.size, 255)
+    fade.paste(Image.linear_gradient("L").rotate(90).resize((300, h)), (0, 0))
+    og.paste(portrait, (left, 0), fade)
+
+    fonts = Path("C:/Windows/Fonts")
+    if (fonts / "BOD_R.TTF").exists():
+        draw = ImageDraw.Draw(og)
+        draw.text((64, 452), "Adriana", font=ImageFont.truetype(str(fonts / "BOD_R.TTF"), 72), fill=(245, 245, 245))
+        draw.text((64, 520), "Chong", font=ImageFont.truetype(str(fonts / "BOD_I.TTF"), 72), fill=(245, 245, 245))
+        eyebrow = ImageFont.truetype(str(fonts / "BOD_R.TTF"), 17)
+        draw.text((66, 424), "F O T O G R A F Í A   ·   C I N E M A T O G R A F Í A   ·   E D I C I Ó N", font=eyebrow, fill=(242, 201, 76))
+
+    og.save(ROOT / "src" / "app" / "opengraph-image.jpg", "JPEG", quality=85, optimize=True, progressive=True)
+
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -151,11 +183,7 @@ def main() -> None:
     zine.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(PHOTO / "D X Savannah" / "Ghosts of Savannah" / "Zine-AdrianaChongGarcia.pdf", zine)
 
-    # Imagen Open Graph 1200×630 (convención de Next: src/app/opengraph-image.jpg).
-    og = Image.open(find(FILM / "TMGQ", "173456_1.3.2"))
-    og = og.crop((0, LETTERBOX, og.width, og.height - LETTERBOX))
-    og = ImageOps.fit(og.convert("RGB"), (1200, 630), Image.Resampling.LANCZOS)
-    og.save(ROOT / "src" / "app" / "opengraph-image.jpg", "JPEG", quality=85, optimize=True, progressive=True)
+    og_image()
 
     (ROOT / "scripts" / "media-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 

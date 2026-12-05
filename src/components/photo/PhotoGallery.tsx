@@ -142,7 +142,7 @@ function ZineFeature() {
   if (!series?.zine || !cover) return null;
 
   return (
-    <Reveal className="mt-20 grid items-center gap-8 border-t border-white/10 pt-16 md:grid-cols-12 md:gap-12">
+    <Reveal className="film-edge mt-20 grid items-center gap-8 pt-16 md:grid-cols-12 md:gap-12">
       <div className="md:col-span-7">
         <VideoEmbed
           cover={{ ...cover.media, ratio: "16:9", kind: "video" }}
